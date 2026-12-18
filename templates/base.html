@@ -5,16 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>{% block title %}Stanley Wachanga — Python Developer & Data Engineer{% endblock %}</title>
+  <title>{% block title %}WachangaDev — Python Developer & Data Engineer{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}Python Developer, Data Engineer and Web Craftsman based in Nairobi. Building precise, data-driven software.{% endblock %}" />
-  <link rel="canonical" href="{% block canonical %}https://stanleywachanga.dev{% endblock %}" />
+  <link rel="canonical" href="{% block canonical %}https://wachanga.dev{% endblock %}" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Stanley Wachanga" />
-  <meta property="og:title" content="{% block og_title %}Stanley Wachanga — Python Developer & Data Engineer{% endblock %}" />
+  <meta property="og:site_name" content="WachangaDev" />
+  <meta property="og:title" content="{% block og_title %}WachangaDev — Python Developer & Data Engineer{% endblock %}" />
   <meta property="og:description" content="{% block og_description %}Python Developer, Data Engineer and Web Craftsman based in Nairobi.{% endblock %}" />
-  <meta property="og:url" content="{% block og_url %}https://stanleywachanga.dev{% endblock %}" />
+  <meta property="og:url" content="{% block og_url %}https://wachanga.dev{% endblock %}" />
   <meta property="og:image" content="{% block og_image %}{% static 'img/og-cover.png' %}{% endblock %}" />
 
   <!-- Twitter Card -->
@@ -40,7 +40,7 @@
   <div id="cursor-dot"></div>
 
   <nav class="sw-nav">
-    <a href="{% url 'home' %}" class="sw-logo">Stanley <span>Wachanga</span></a>
+    <a href="{% url 'home' %}" class="sw-logo">Wachanga <span>Dev</span></a>
     <ul class="sw-nav-links" id="nav-links">
       <li><a href="{% url 'projects:list' %}" {% if request.resolver_match.app_name == 'projects' %}class="active"{% endif %}>Work</a></li>
       <li><a href="{% url 'home' %}#about">About</a></li>
