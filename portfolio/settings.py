@@ -119,15 +119,13 @@ CLOUDINARY_STORAGE = {
     'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET', ''),
 }
 
+MEDIA_URL = '/media/'   # always; Cloudinary uses it as the folder prefix
+
 if CLOUDINARY_CONFIGURED:
     DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
-    MEDIA_URL = 'https://res.cloudinary.com/{}/'.format(
-        os.environ.get('CLOUDINARY_CLOUD_NAME')
-    )
 else:
     DEFAULT_FILE_STORAGE = 'django.core.files.storage.FileSystemStorage'
     MEDIA_ROOT = BASE_DIR / 'media'
-    MEDIA_URL = '/media/'
 
 # ── Security (production only) ─────────────────────────────────────────────
 if not DEBUG:
