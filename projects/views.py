@@ -47,13 +47,14 @@ def contact(request):
             email = form.cleaned_data['email']
             message = form.cleaned_data['message']
             try:
-                send_mail(
-                    subject=f'Portfolio contact from {name}',
-                    message=f'From: {name} <{email}>\n\n{message}',
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[settings.CONTACT_EMAIL],
-                    fail_silently=False,
-                )
+                msg = EmailMessage(
+    subject=f'Portfolio contact from {name}',
+    body=f'From: {name} <{email}>\n\n{message}',
+    from_email=settings.DEFAULT_FROM_EMAIL,
+    to=[settings.CONTACT_EMAIL],
+    reply_to=[email],
+)
+msg.send(fail_silently=False)
                 messages.success(request, 'Message sent — I will get back to you shortly.')
             except Exception:
                 messages.error(request, 'Something went wrong. Try emailing directly.')
